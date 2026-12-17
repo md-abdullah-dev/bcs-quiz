@@ -3,125 +3,403 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>বিসিএস কুইজ গেম — ৩০তম বিসিএস থেকে এখন পর্যন্ত আসল MCQ</title>
+<title>বিসিএস কুইজ গেম — ১০ম বিসিএস থেকে ৫০তম বিসিএস পর্যন্ত আসল MCQ</title>
 <meta name="theme-color" content="#7c3aed">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
-<meta name="description" content="৩০তম বিসিএস থেকে এখন পর্যন্ত বিসিএস প্রিলিমিনারি পরীক্ষায় আসা আসল MCQ দিয়ে তৈরি কুইজ গেম। বিষয় ও সাল অনুযায়ী অনুশীলন করুন।">
+<meta name="description" content="১০ম বিসিএস থেকে ৫০তম বিসিএস পর্যন্ত বিসিএস প্রিলিমিনারি পরীক্ষায় আসা আসল MCQ দিয়ে তৈরি কুইজ গেম। বিষয় ও সাল অনুযায়ী অনুশীলন করুন।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Baloo+Da+2:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-  *{box-sizing:border-box;margin:0;padding:0}
-  :root{
-    --bg:#1b1e3a;--bg2:#23265a;--card:#ffffff;--text:#1e2130;--muted:#6b7086;
-    --accent:#7c3aed;--accent2:#f59e0b;--green:#16a34a;--red:#dc2626;
-  }
-  body{font-family:"Hind Siliguri","SolaimanLipi",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg),var(--bg2));min-height:100vh;color:#fff;padding:16px 12px 40px}
-  .wrap{max-width:720px;margin:0 auto}
-  .hero{text-align:center;padding:26px 16px 18px;background:linear-gradient(135deg,#7c3aed,#db2777 55%,#f59e0b);border-radius:20px;box-shadow:0 12px 32px rgba(0,0,0,.35);margin-bottom:18px}
-  .hero h1{font-size:30px;line-height:1.25}
-  .hero p{margin-top:8px;font-size:15px;opacity:.95}
-  .stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-  .pill{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:5px 14px;border-radius:999px;font-size:14px}
-  .card{background:var(--card);color:var(--text);border-radius:18px;padding:20px;box-shadow:0 10px 28px rgba(0,0,0,.30);margin-bottom:16px}
-  .card h2{font-size:18px;margin-bottom:12px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px}
-  .chip{border:2px solid #e3e5f0;background:#f6f7fc;color:var(--text);padding:7px 14px;border-radius:999px;font-size:14px;cursor:pointer;font-family:inherit;transition:all .15s}
-  .chip:hover{border-color:var(--accent)}
-  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
-  .btn{display:block;width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(124,58,237,.4)}
-  .btn:active{transform:scale(.99)}
-  .btn.secondary{background:#eef0fa;color:var(--text);box-shadow:none}
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  :root{--ink:#171a33;--muted:#6b7086;--violet:#7c3aed;--pink:#db2777;--amber:#f59e0b;--green:#16a34a;--red:#dc2626}
+  body{font-family:"Hind Siliguri","SolaimanLipi",system-ui,sans-serif;min-height:100vh;color:#fff;
+    background:#0e1030;padding:18px 12px 46px;overflow-x:hidden;position:relative}
+  .aurora{position:fixed;inset:0;z-index:-3;background:
+    radial-gradient(650px 420px at 12% -5%,rgba(124,58,237,.65),transparent 60%),
+    radial-gradient(750px 480px at 92% 8%,rgba(219,39,119,.55),transparent 60%),
+    radial-gradient(700px 520px at 50% 112%,rgba(245,158,11,.42),transparent 60%),
+    radial-gradient(500px 380px at 85% 85%,rgba(34,211,238,.28),transparent 60%),
+    linear-gradient(165deg,#0e1030,#1d1f4b 55%,#12142e)}
+  #stars{position:fixed;inset:0;z-index:-2;pointer-events:none}
+  .blob{position:fixed;border-radius:50%;filter:blur(52px);opacity:.55;z-index:-1;animation:float 13s ease-in-out infinite}
+  .blob.a{width:280px;height:280px;background:#7c3aed;top:-80px;left:-80px}
+  .blob.b{width:240px;height:240px;background:#db2777;top:30%;right:-100px;animation-delay:-4s}
+  .blob.c{width:220px;height:220px;background:#f59e0b;bottom:-90px;left:20%;animation-delay:-8s}
+  .blob.d{width:170px;height:170px;background:#22d3ee;top:62%;left:-70px;animation-delay:-11s;opacity:.35}
+  @keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-38px) scale(1.1)}}
+  .wrap{max-width:780px;margin:0 auto}
+  /* hero */
+  .hero{position:relative;text-align:center;padding:36px 18px 26px;border-radius:28px;overflow:hidden;
+    background:linear-gradient(130deg,#6d28d9,#db2777 48%,#f59e0b 85%,#db2777);background-size:220% 220%;
+    animation:gradmove 8s ease infinite;box-shadow:0 22px 48px rgba(0,0,0,.5),0 0 0 1.5px rgba(255,255,255,.25) inset;margin-bottom:16px}
+  @keyframes gradmove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+  .hero::before{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;
+    background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);animation:shine 4.5s ease-in-out infinite}
+  @keyframes shine{0%,55%{left:-70%}90%,100%{left:130%}}
+  .hero::after{content:"";position:absolute;inset:0;background:
+    radial-gradient(circle at 10% 18%,rgba(255,255,255,.3) 0 26px,transparent 27px),
+    radial-gradient(circle at 90% 80%,rgba(255,255,255,.22) 0 40px,transparent 41px),
+    radial-gradient(circle at 80% 12%,rgba(255,255,255,.18) 0 15px,transparent 16px)}
+  .hero>*{position:relative;z-index:1}
+  .floaticon{position:absolute;font-size:26px;opacity:.9;animation:bob 3.6s ease-in-out infinite;filter:drop-shadow(0 5px 8px rgba(0,0,0,.35))}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-13px) rotate(7deg)}}
+  .trophy{font-size:62px;line-height:1;display:inline-block;animation:bounce 2.4s ease-in-out infinite;filter:drop-shadow(0 9px 15px rgba(0,0,0,.4))}
+  @keyframes bounce{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-11px) rotate(3deg)}}
+  .hero h1{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:clamp(32px,6.4vw,46px);line-height:1.2;text-shadow:0 3px 14px rgba(0,0,0,.35)}
+  .hero p{margin-top:6px;font-size:16.5px;opacity:.98}
+  .stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:17px}
+  .pill{background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.5);backdrop-filter:blur(5px);
+    padding:6px 16px;border-radius:999px;font-size:14.5px;font-weight:600}
+  .pill b{color:#fde68a}
+  .soundbtn{position:absolute;top:14px;right:14px;z-index:2;border:1.5px solid rgba(255,255,255,.55);
+    background:rgba(255,255,255,.22);color:#fff;width:42px;height:42px;border-radius:50%;font-size:19px;cursor:pointer}
+  /* ticker */
+  .ticker{overflow:hidden;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);
+    backdrop-filter:blur(6px);margin-bottom:16px;padding:8px 0;white-space:nowrap}
+  .ticker span{display:inline-block;padding-left:100%;animation:tick 26s linear infinite;font-size:14.5px;font-weight:600}
+  @keyframes tick{to{transform:translateX(-100%)}}
+  /* cards */
+  .card{background:rgba(255,255,255,.97);color:var(--ink);border-radius:24px;padding:20px;
+    box-shadow:0 18px 42px rgba(0,0,0,.42);margin-bottom:16px;border:1px solid rgba(255,255,255,.55)}
+  .card h2{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:19.5px;margin-bottom:14px;display:flex;align-items:center;gap:9px}
+  .card h2 .bar{flex:1;height:3.5px;border-radius:99px;background:linear-gradient(90deg,var(--violet),var(--pink),var(--amber));opacity:.6}
+  /* mode cards */
+  .modes{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+  .mode{border:2.5px solid #e4e6f2;background:#f8f9fe;border-radius:18px;padding:15px 8px;text-align:center;cursor:pointer;
+    font-family:inherit;color:var(--ink);transition:all .18s}
+  .mode .mi{font-size:30px;display:block;margin-bottom:4px}
+  .mode .mt{font-weight:800;font-size:15.5px;display:block}
+  .mode .md{font-size:12.5px;color:var(--muted);display:block;line-height:1.45;margin-top:2px}
+  .mode:hover{transform:translateY(-3px);box-shadow:0 10px 20px rgba(0,0,0,.13)}
+  .mode.on{color:#fff;border-color:transparent;transform:translateY(-2px)}
+  .mode.on .md{color:rgba(255,255,255,.92)}
+  .mode[data-mode="practice"].on{background:linear-gradient(135deg,#7c3aed,#a855f7);box-shadow:0 12px 24px rgba(124,58,237,.45)}
+  .mode[data-mode="model"].on{background:linear-gradient(135deg,#db2777,#f43f5e);box-shadow:0 12px 24px rgba(219,39,119,.45)}
+  .mode[data-mode="daily"].on{background:linear-gradient(135deg,#d97706,#f59e0b);box-shadow:0 12px 24px rgba(245,158,11,.45)}
+  /* category grid */
+  .catgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:11px}
+  .catcard{border:none;border-radius:18px;padding:15px 13px;text-align:left;cursor:pointer;font-family:inherit;color:#fff;
+    position:relative;overflow:hidden;transition:all .18s;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+  .catcard::after{content:"";position:absolute;right:-22px;top:-22px;width:74px;height:74px;border-radius:50%;background:rgba(255,255,255,.2)}
+  .catcard:hover{transform:translateY(-3px) scale(1.015);box-shadow:0 14px 26px rgba(0,0,0,.26)}
+  .catcard .ci{font-size:27px;display:block;position:relative;z-index:1}
+  .catcard .ct{font-weight:800;font-size:14.5px;display:block;line-height:1.4;margin-top:3px;position:relative;z-index:1}
+  .catcard .cn{font-size:12.5px;opacity:.95;font-weight:600;position:relative;z-index:1}
+  .catcard.on{outline:3.5px solid #fff;outline-offset:-3.5px;transform:translateY(-2px) scale(1.02)}
+  .catcard.on::before{content:"✔";position:absolute;top:9px;right:11px;z-index:2;background:#fff;color:#16a34a;
+    width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{border:2px solid #e4e6f2;background:#f7f8fd;color:var(--ink);padding:8px 15px;border-radius:999px;
+    font-size:14.5px;cursor:pointer;font-family:inherit;font-weight:500;transition:all .18s;display:inline-flex;gap:6px;align-items:center}
+  .chip small{font-size:12px;color:var(--muted);font-weight:700;background:#eceef8;border-radius:99px;padding:1px 8px}
+  .chip:hover{transform:translateY(-2px);border-color:var(--violet);box-shadow:0 6px 14px rgba(124,58,237,.18)}
+  .chip.on{background:linear-gradient(120deg,var(--violet),var(--pink));border-color:transparent;color:#fff;font-weight:700;
+    box-shadow:0 8px 18px rgba(219,39,119,.38);transform:translateY(-1px)}
+  .chip.on small{background:rgba(255,255,255,.28);color:#fff}
+  .btn{display:block;width:100%;padding:17px;border:none;border-radius:17px;position:relative;overflow:hidden;
+    background:linear-gradient(120deg,var(--violet),var(--pink) 55%,var(--amber));background-size:190% 190%;
+    color:#fff;font-size:20px;font-weight:800;cursor:pointer;font-family:inherit;
+    box-shadow:0 14px 30px rgba(219,39,119,.45);transition:transform .15s,background-position .4s}
+  .btn:hover{background-position:92% 50%;transform:translateY(-2px)}
+  .btn:active{transform:scale(.985)}
+  .btn.secondary{background:#eef0fa;color:var(--ink);box-shadow:none}
+  .btn.small{padding:11px;font-size:15.5px}
   .hidden{display:none!important}
-  .qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:10px}
-  .tag{background:#f1eafd;color:#6d28d9;padding:3px 10px;border-radius:999px;font-weight:600}
-  .progress{height:10px;background:#e8eaf4;border-radius:999px;overflow:hidden;margin-bottom:14px}
-  .progress>div{height:100%;background:linear-gradient(90deg,#7c3aed,#db2777,#f59e0b);border-radius:999px;transition:width .3s}
-  .timerbar{height:6px;background:#e8eaf4;border-radius:999px;overflow:hidden;margin-bottom:14px}
-  .timerbar>div{height:100%;background:#16a34a;border-radius:999px}
-  .question{font-size:19px;font-weight:700;line-height:1.55;margin-bottom:16px}
-  .opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:13px 14px;margin-bottom:10px;border:2px solid #e3e5f0;border-radius:14px;background:#fbfbfe;font-size:16px;cursor:pointer;font-family:inherit;color:var(--text);line-height:1.5;transition:all .15s}
-  .opt:hover:not(:disabled){border-color:var(--accent);background:#f5f1fe}
-  .opt .k{flex:0 0 28px;height:28px;border-radius:50%;background:#eef0fa;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
-  .opt.correct{border-color:var(--green);background:#e9f9ef}
-  .opt.correct .k{background:var(--green);color:#fff}
-  .opt.wrong{border-color:var(--red);background:#fdecec}
-  .opt.wrong .k{background:var(--red);color:#fff}
-  .opt:disabled{cursor:default;opacity:.92}
-  .feedback{font-size:16px;font-weight:700;margin:6px 0 14px;min-height:24px}
-  .scorebar{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:12px}
+  #installBar{background:linear-gradient(120deg,#16a34a,#059669);border-radius:17px;padding:13px 15px;margin-bottom:16px;
+    display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 12px 26px rgba(5,150,105,.42);flex-wrap:wrap}
+  #installBar .txt{font-size:15px;font-weight:700}
+  #installBtn{border:none;background:#fff;color:#065f46;font-weight:700;padding:9px 18px;border-radius:999px;cursor:pointer;font-family:inherit;font-size:14.5px}
+  #installLater{border:1.5px solid rgba(255,255,255,.65);background:transparent;color:#fff;padding:8px 15px;border-radius:999px;cursor:pointer;font-family:inherit;font-size:14.5px}
+  /* game */
+  .scorebar{display:flex;justify-content:space-between;align-items:center;font-size:15.5px;font-weight:700;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+  .scorebox{background:linear-gradient(120deg,#f5f1fe,#fdf0f6);border:1.5px solid #e9ddfb;padding:5px 14px;border-radius:999px}
+  .streak{color:#ea580c;animation:flicker .7s ease-in-out infinite alternate}
+  @keyframes flicker{from{transform:scale(1)}to{transform:scale(1.07)}}
+  .progress{height:13px;background:#e8eaf4;border-radius:999px;overflow:hidden;margin-bottom:11px}
+  .progress>div{height:100%;width:0;border-radius:999px;position:relative;
+    background:linear-gradient(90deg,var(--violet),var(--pink),var(--amber));transition:width .45s cubic-bezier(.4,0,.2,1)}
+  .progress>div::after{content:"";position:absolute;inset:0;
+    background:repeating-linear-gradient(45deg,rgba(255,255,255,.28) 0 10px,transparent 10px 20px);animation:stripes 1s linear infinite}
+  @keyframes stripes{to{background-position:28px 0}}
+  .timerrow{display:flex;align-items:center;gap:11px;margin-bottom:15px}
+  .timerbar{flex:1;height:9px;background:#e8eaf4;border-radius:999px;overflow:hidden}
+  .timerbar>div{height:100%;width:100%;border-radius:999px;background:linear-gradient(90deg,#22c55e,#16a34a)}
+  .timerbar>div.low{background:linear-gradient(90deg,#f87171,#dc2626);animation:pulse .45s ease-in-out infinite alternate}
+  @keyframes pulse{from{opacity:1}to{opacity:.5}}
+  .timercircle{position:relative;width:52px;height:52px;flex:0 0 52px}
+  .timercircle svg{transform:rotate(-90deg)}
+  .timercircle .tc-bg{fill:none;stroke:#eceef8;stroke-width:6}
+  .timercircle .tc-fg{fill:none;stroke:#16a34a;stroke-width:6;stroke-linecap:round}
+  .timercircle .tc-fg.low{stroke:#dc2626}
+  .timercircle .tc-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
+  .qmeta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .tag{padding:4px 13px;border-radius:999px;font-weight:700;font-size:13px;color:#fff}
+  .tag.exam{background:#eef0fa;color:#4c4f6e;border:1.5px solid #dfe2f2}
+  .tag.mode{background:linear-gradient(120deg,#db2777,#f43f5e)}
+  .question{font-size:clamp(18.5px,3.5vw,22px);font-weight:700;line-height:1.62;margin-bottom:18px}
+  .slidein{animation:slidein .4s cubic-bezier(.3,1.25,.4,1)}
+  @keyframes slidein{from{opacity:0;transform:translateX(52px) scale(.985)}to{opacity:1;transform:none}}
+  .opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14.5px 15px;margin-bottom:11px;
+    border:2.5px solid #e4e6f2;border-radius:17px;background:#fbfbfe;font-size:16.5px;cursor:pointer;
+    font-family:inherit;color:var(--ink);line-height:1.5;font-weight:500;
+    animation:optin .45s cubic-bezier(.3,1.3,.4,1) backwards;transition:border-color .16s,background .16s,box-shadow .16s}
+  .opt:nth-child(1){animation-delay:.02s}.opt:nth-child(2){animation-delay:.09s}
+  .opt:nth-child(3){animation-delay:.16s}.opt:nth-child(4){animation-delay:.23s}
+  @keyframes optin{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .opt:hover:not(:disabled){border-color:var(--violet);background:#f6f2fe;transform:translateX(6px);box-shadow:0 8px 18px rgba(124,58,237,.18)}
+  .opt .k{flex:0 0 35px;height:35px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:15px;color:#fff;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+  .opt:nth-child(1) .k{background:linear-gradient(135deg,#7c3aed,#a855f7)}
+  .opt:nth-child(2) .k{background:linear-gradient(135deg,#db2777,#f472b6)}
+  .opt:nth-child(3) .k{background:linear-gradient(135deg,#f59e0b,#fbbf24)}
+  .opt:nth-child(4) .k{background:linear-gradient(135deg,#0891b2,#22d3ee)}
+  .opt .mark{margin-left:auto;font-size:21px;font-weight:800}
+  .opt.correct{border-color:var(--green);background:#e9f9ef;animation:pop .38s ease;box-shadow:0 8px 20px rgba(22,163,74,.25)}
+  .opt.correct .mark{color:var(--green)}
+  .opt.wrong{border-color:var(--red);background:#fdecec;animation:shake .42s ease}
+  .opt.wrong .mark{color:var(--red)}
+  .opt.faded{opacity:.32}
+  .opt:disabled{cursor:default}
+  @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.028)}100%{transform:scale(1)}}
+  @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+  .feedback{font-size:16.5px;font-weight:700;margin:8px 0 14px;min-height:27px}
+  .lifeline-row{display:flex;gap:10px;margin-bottom:15px}
+  .life{flex:1;padding:11px;border-radius:14px;border:2px dashed #c9b8f5;background:#faf7ff;color:#6d28d9;
+    font-family:inherit;font-weight:700;font-size:14.5px;cursor:pointer;transition:all .15s}
+  .life:hover:not(:disabled){background:#f1eafd;transform:translateY(-1.5px)}
+  .life:disabled{opacity:.4;cursor:default}
+  .kbd-hint{text-align:center;font-size:12.5px;color:var(--muted);margin-top:11px}
+  /* result */
   .result{text-align:center}
-  .result .big{font-size:52px;font-weight:800;background:linear-gradient(135deg,#7c3aed,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .result p{color:var(--muted);margin:8px 0 18px;font-size:16px}
+  .rankbadge{display:inline-block;background:linear-gradient(120deg,#f59e0b,#f97316);color:#fff;font-weight:800;
+    padding:7px 22px;border-radius:999px;font-size:16px;box-shadow:0 10px 22px rgba(245,158,11,.45);margin-bottom:6px;
+    animation:pop .5s ease}
+  .ringwrap{position:relative;width:178px;height:178px;margin:8px auto 4px}
+  .ringwrap svg{transform:rotate(-90deg)}
+  .ringbg{fill:none;stroke:#eceef8;stroke-width:14}
+  .ringfg{fill:none;stroke:url(#ringgrad);stroke-width:14;stroke-linecap:round;transition:stroke-dashoffset 1.15s cubic-bezier(.4,0,.2,1)}
+  .ringcenter{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .ringcenter .pct{font-family:"Baloo Da 2",sans-serif;font-size:42px;font-weight:800;line-height:1}
+  .ringcenter .lbl{font-size:13px;color:var(--muted);font-weight:600}
+  .resgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:17px 0}
+  @media (max-width:560px){.resgrid{grid-template-columns:repeat(2,1fr)}}
+  .resbox{border-radius:17px;padding:15px 6px;color:#fff;box-shadow:0 10px 20px rgba(0,0,0,.18)}
+  .resbox .n{font-family:"Baloo Da 2",sans-serif;font-size:27px;font-weight:800;line-height:1.1}
+  .resbox .t{font-size:13px;opacity:.96;font-weight:600}
+  .resbox.g{background:linear-gradient(135deg,#16a34a,#22c55e)}
+  .resbox.r{background:linear-gradient(135deg,#dc2626,#f87171)}
+  .resbox.v{background:linear-gradient(135deg,#7c3aed,#db2777)}
+  .result p.msg{color:#3c405e;font-size:16.5px;margin:4px 0 18px;line-height:1.65}
   .row{display:flex;gap:10px}
   .row .btn{flex:1}
-  footer{text-align:center;font-size:13px;opacity:.85;margin-top:22px;line-height:1.8}
+  .review{text-align:left;margin-top:8px}
+  .review h3{font-family:"Baloo Da 2","Hind Siliguri",sans-serif;font-size:17.5px;margin-bottom:11px}
+  .revitem{border:1.5px solid #e7e9f4;border-left:5.5px solid var(--red);border-radius:14px;padding:12px 14px;margin-bottom:10px;background:#fdfdff}
+  .revitem .q{font-weight:700;font-size:15px;line-height:1.55}
+  .revitem .a{font-size:14px;margin-top:3px;color:#3c405e}
+  .revitem .a b{color:var(--green)}
+  .revitem .a .bad{color:var(--red);font-weight:700}
+  .confetti{position:fixed;top:-14px;z-index:60;pointer-events:none;border-radius:3px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(108vh) rotate(720deg);opacity:.85}}
+  footer{text-align:center;font-size:13.5px;opacity:.92;margin-top:24px;line-height:1.85}
   footer b{color:#fbbf24}
+  @media (max-width:560px){.modes{grid-template-columns:1fr 1fr 1fr}.mode .md{display:none}.catgrid{grid-template-columns:repeat(auto-fill,minmax(138px,1fr))}}
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
+<style>
+/* ===== PREMIUM THEME ===== */
+body{background:#08081a;color:#f5f1e6}
+.aurora{background:
+  radial-gradient(700px 440px at 12% -5%,rgba(212,175,55,.30),transparent 60%),
+  radial-gradient(780px 500px at 92% 6%,rgba(124,58,237,.42),transparent 60%),
+  radial-gradient(720px 540px at 50% 114%,rgba(219,39,119,.30),transparent 60%),
+  radial-gradient(520px 400px at 86% 88%,rgba(212,175,55,.18),transparent 60%),
+  linear-gradient(165deg,#08081a,#141433 55%,#0a0a22)}
+.blob.a{background:#d4af37;opacity:.32}.blob.b{background:#7c3aed;opacity:.45}
+.blob.c{background:#db2777;opacity:.34}.blob.d{background:#f5d67b;opacity:.22}
+.hero{background:linear-gradient(145deg,rgba(24,22,54,.92),rgba(46,26,84,.92) 48%,rgba(74,44,20,.92));
+  border:1.5px solid rgba(212,175,55,.65);
+  box-shadow:0 26px 56px rgba(0,0,0,.65),0 0 44px rgba(212,175,55,.20),0 1px 0 rgba(255,255,255,.14) inset}
+.hero h1{background:linear-gradient(95deg,#f9e7b2,#d4af37 38%,#fff3cf 55%,#b8860b 82%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;
+  filter:drop-shadow(0 3px 10px rgba(212,175,55,.35))}
+.hero p{color:#e9e2cf}
+.pill{background:rgba(212,175,55,.13);border-color:rgba(212,175,55,.55);color:#f5edd6}
+.pill b{color:#f5d67b}
+.soundbtn{border-color:rgba(212,175,55,.6);background:rgba(212,175,55,.15)}
+.ticker{background:rgba(212,175,55,.09);border-color:rgba(212,175,55,.4);color:#f0e6c8}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.045));
+  backdrop-filter:blur(14px);color:#f5f1e6;border:1px solid rgba(212,175,55,.30);
+  box-shadow:0 22px 48px rgba(0,0,0,.55),0 1px 0 rgba(255,255,255,.10) inset}
+.card h2{color:#f9e7b2}
+.card h2 .bar{background:linear-gradient(90deg,#d4af37,#db2777,transparent)}
+.mode{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.16);color:#f5f1e6}
+.mode .md{color:#b9b4a3}
+.mode:hover{border-color:rgba(212,175,55,.7);box-shadow:0 12px 24px rgba(0,0,0,.4)}
+.mode[data-mode="practice"].on{background:linear-gradient(135deg,#5b21b6,#7c3aed);box-shadow:0 14px 28px rgba(124,58,237,.5)}
+.mode[data-mode="model"].on{background:linear-gradient(135deg,#9d174d,#db2777);box-shadow:0 14px 28px rgba(219,39,119,.5)}
+.mode[data-mode="daily"].on{background:linear-gradient(135deg,#92400e,#d4af37);box-shadow:0 14px 28px rgba(212,175,55,.45);color:#1c1607}
+.mode[data-mode="daily"].on .md{color:rgba(28,22,7,.8)}
+.catcard{box-shadow:0 12px 24px rgba(0,0,0,.42),0 1px 0 rgba(255,255,255,.22) inset}
+.catcard.on{outline-color:#f5d67b}
+.chip{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#f0ead6}
+.chip small{background:rgba(212,175,55,.18);color:#f5d67b}
+.chip:hover{border-color:rgba(212,175,55,.75);box-shadow:0 8px 18px rgba(212,175,55,.22)}
+.chip.on{background:linear-gradient(120deg,#b8860b,#d4af37 55%,#f5d67b);color:#1c1607;box-shadow:0 10px 22px rgba(212,175,55,.42)}
+.chip.on small{background:rgba(28,22,7,.18);color:#1c1607}
+.btn{background:linear-gradient(120deg,#b8860b,#d4af37 45%,#f9e7b2 75%,#d4af37);color:#1c1607;
+  box-shadow:0 16px 34px rgba(212,175,55,.42),0 1px 0 rgba(255,255,255,.5) inset}
+.btn.secondary{background:rgba(255,255,255,.09);color:#f5f1e6;border:1px solid rgba(255,255,255,.2)}
+.scorebox{background:rgba(212,175,55,.12);border-color:rgba(212,175,55,.45);color:#f9e7b2}
+.progress{background:rgba(255,255,255,.12)}
+.progress>div{background:linear-gradient(90deg,#7c3aed,#db2777,#d4af37)}
+.timerbar{background:rgba(255,255,255,.12)}
+.timercircle .tc-bg{stroke:rgba(255,255,255,.14)}
+.tag.exam{background:rgba(255,255,255,.09);color:#e9e2cf;border-color:rgba(255,255,255,.22)}
+.question{color:#fffaf0}
+.opt{background:rgba(255,255,255,.055);border-color:rgba(255,255,255,.16);color:#f5f1e6}
+.opt:hover:not(:disabled){border-color:rgba(212,175,55,.85);background:rgba(212,175,55,.10);
+  box-shadow:0 10px 22px rgba(212,175,55,.22)}
+.opt.correct{background:rgba(22,163,74,.20);border-color:#22c55e;box-shadow:0 10px 24px rgba(34,197,94,.35)}
+.opt.wrong{background:rgba(220,38,38,.18);border-color:#ef4444}
+.life{background:rgba(212,175,55,.08);border-color:rgba(212,175,55,.55);color:#f5d67b}
+.life:hover:not(:disabled){background:rgba(212,175,55,.16)}
+.kbd-hint{color:#9d9784}
+.ringbg{stroke:rgba(255,255,255,.12)}
+.ringcenter .lbl{color:#b9b4a3}
+.result p.msg{color:#e9e2cf}
+.revitem{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14)}
+.revitem .a{color:#cfc9b4}
+.revitem .a b{color:#4ade80}
+.rankbadge{background:linear-gradient(120deg,#b8860b,#d4af37 55%,#f9e7b2);color:#1c1607;
+  box-shadow:0 12px 26px rgba(212,175,55,.5)}
+footer{color:#cfc9b4}
 </style>
 </head>
 <body>
+<div class="aurora"></div><canvas id="stars"></canvas>
+<div class="blob a"></div><div class="blob b"></div><div class="blob c"></div><div class="blob d"></div>
 <div class="wrap">
-  <div class="hero">
-    <h1>🏆 বিসিএস কুইজ গেম</h1>
-    <p>৩০তম বিসিএস থেকে এখন পর্যন্ত প্রিলিমিনারিতে আসা আসল MCQ দিয়ে অনুশীলন</p>
-    <div class="stats">
-      <span class="pill" id="statTotal">মোট প্রশ্ন: …</span>
-      <span class="pill" id="statExams">পরীক্ষা: …</span>
-      <span class="pill">প্রতি প্রশ্নে ৩০ সেকেন্ড</span>
+  <div class="hero"><div class="frame"></div>
+    <button class="soundbtn" id="soundBtn" title="শব্দ চালু/বন্ধ">🔊</button>
+    <span class="floaticon" style="left:5%;top:16%">📚</span>
+    <span class="floaticon" style="right:6%;top:14%;animation-delay:-1.2s">🎓</span>
+    <span class="floaticon" style="left:8%;bottom:14%;animation-delay:-2.1s">✏️</span>
+    <span class="floaticon" style="right:8%;bottom:16%;animation-delay:-.6s">💡</span>
+    <div><span class="prembadge">★ PREMIUM ★</span></div><span class="trophy">🏆</span>
+    <h1>বিসিএস কুইজ গেম</h1>
+    <p>১০ম বিসিএস থেকে ৫০তম বিসিএস পর্যন্ত প্রিলিমিনারিতে আসা আসল MCQ দিয়ে অনুশীলন</p>
+    <div class="ornament">❖ ❖ ❖</div><div class="stats">
+      <span class="pill">📚 মোট প্রশ্ন: <b id="statTotal">…</b></span>
+      <span class="pill">🗓️ পরীক্ষা: <b id="statExams">…</b></span>
+      <span class="pill">⏱️ প্রতি প্রশ্নে <b>৩০ সেকেন্ড</b></span>
+      <span class="pill hidden" id="statBest">⭐ সেরা স্কোর: <b id="bestVal"></b></span>
     </div>
   </div>
 
+  <div class="ticker"><span id="tickerTxt">🎯 প্রতিদিন অনুশীলন করুন &nbsp;•&nbsp; 🔥 টানা সঠিক উত্তরে বোনাস পয়েন্ট &nbsp;•&nbsp; ✂️ ৫০:৫০ লাইফলাইন ব্যবহার করুন &nbsp;•&nbsp; 📝 মডেল টেস্ট মোডে আসল বিসিএসের মতো নেগেটিভ মার্কিং &nbsp;•&nbsp; 📅 প্রতিদিনের চ্যালেঞ্জে সবাই একই প্রশ্ন পাবেন &nbsp;•&nbsp; 🏆 ৮০% এর বেশি পেলেই "ক্যাডার প্রত্যাশী" ব্যাজ!</span></div>
 
-  <div id="installBar" class="hidden" style="background:linear-gradient(135deg,#16a34a,#059669);border-radius:14px;padding:12px 14px;margin-bottom:16px;display:flex;gap:10px;align-items:center;justify-content:space-between">
-    <span style="font-size:15px;font-weight:700">📲 অ্যাপ হিসেবে ইনস্টল করুন — অফলাইনেও খেলা যাবে</span>
+  <div id="installBar" class="hidden">
+    <span class="txt">📲 অ্যাপ হিসেবে ইনস্টল করুন — অফলাইনেও খেলা যাবে</span>
     <span style="display:flex;gap:8px">
-      <button id="installBtn" style="border:none;background:#fff;color:#065f46;font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer;font-family:inherit">ইনস্টল করুন</button>
-      <button id="installLater" style="border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;padding:8px 14px;border-radius:999px;cursor:pointer;font-family:inherit">পরে</button>
+      <button id="installBtn">ইনস্টল করুন</button>
+      <button id="installLater">পরে</button>
     </span>
   </div>
+
   <!-- Setup -->
   <div id="setup">
     <div class="card">
-      <h2>📚 বিষয় বাছাই করুন</h2>
-      <div class="chips" id="catChips"></div>
+      <h2>🎮 খেলার মোড বাছাই করুন <span class="bar"></span></h2>
+      <div class="modes" id="modeBox">
+        <button class="mode on" data-mode="practice"><span class="mi">🎯</span><span class="mt">অনুশীলন</span><span class="md">বিষয় ও পরীক্ষা বেছে নিজের মতো খেলুন</span></button>
+        <button class="mode" data-mode="model"><span class="mi">📝</span><span class="mt">মডেল টেস্ট</span><span class="md">আসল বিসিএসের মতো নেগেটিভ মার্কিং (−০.৫)</span></button>
+        <button class="mode" data-mode="daily"><span class="mi">📅</span><span class="mt">দৈনিক চ্যালেঞ্জ</span><span class="md">আজকের নির্দিষ্ট ১০টি প্রশ্ন, সবার জন্য একই</span></button>
+      </div>
     </div>
-    <div class="card">
-      <h2>🗓️ পরীক্ষা / সাল বাছাই করুন</h2>
+    <div class="card" id="catCard">
+      <h2>📚 বিষয় বাছাই করুন <span class="bar"></span></h2>
+      <div class="catgrid" id="catGrid"></div>
+    </div>
+    <div class="card" id="examCard">
+      <h2>🗓️ পরীক্ষা বাছাই করুন <span class="bar"></span></h2>
       <div class="chips" id="examChips"></div>
     </div>
-    <div class="card">
-      <h2>🔢 কয়টি প্রশ্ন খেলবেন?</h2>
+    <div class="card" id="countCard">
+      <h2>🔢 কয়টি প্রশ্ন খেলবেন? <span class="bar"></span></h2>
       <div class="chips" id="countChips"></div>
     </div>
     <button class="btn" id="startBtn">▶️ খেলা শুরু করুন</button>
-    <p id="setupMsg" style="text-align:center;margin-top:12px;font-size:14px"></p>
+    <p id="setupMsg" style="text-align:center;margin-top:13px;font-size:14.5px;font-weight:600"></p>
   </div>
 
   <!-- Game -->
   <div id="game" class="hidden">
     <div class="card">
-      <div class="scorebar"><span id="scoreTxt">স্কোর: ০</span><span id="streakTxt"></span><span id="qCountTxt"></span></div>
-      <div class="progress"><div id="progFill" style="width:0%"></div></div>
-      <div class="timerbar"><div id="timerFill" style="width:100%"></div></div>
-      <div class="qmeta"><span class="tag" id="qCat"></span><span id="qExam"></span><span id="timerTxt"></span></div>
-      <div class="question" id="qText"></div>
-      <div id="opts"></div>
-      <div class="feedback" id="feedback"></div>
-      <button class="btn hidden" id="nextBtn">পরের প্রশ্ন ➡️</button>
+      <div class="scorebar">
+        <span class="scorebox">🏅 স্কোর: <span id="scoreTxt">০</span></span>
+        <span class="scorebox">⏳ <span id="elapsedTxt">০০:০০</span></span>
+        <span class="streak" id="streakTxt"></span>
+        <span class="scorebox" id="qCountTxt"></span>
+      </div>
+      <div class="progress"><div id="progFill"></div></div>
+      <div class="timerrow">
+        <div class="timercircle">
+          <svg width="52" height="52" viewBox="0 0 52 52">
+            <circle class="tc-bg" cx="26" cy="26" r="22"></circle>
+            <circle class="tc-fg" id="tcFg" cx="26" cy="26" r="22" stroke-dasharray="138.2" stroke-dashoffset="0"></circle>
+          </svg>
+          <span class="tc-num" id="tcNum">৩০</span>
+        </div>
+        <div class="timerbar"><div id="timerFill"></div></div>
+      </div>
+      <div id="qBody">
+        <div class="qmeta"><span class="tag" id="qCat"></span><span class="tag exam" id="qExam"></span><span class="tag mode hidden" id="qMode"></span></div>
+        <div class="question" id="qText"></div>
+        <div class="lifeline-row">
+          <button class="life" id="fiftyBtn">✂️ ৫০:৫০ লাইফলাইন</button>
+          <button class="life" id="skipBtn">⏭️ প্রশ্নটি এড়িয়ে যান</button>
+        </div>
+        <div id="opts"></div>
+        <div class="feedback" id="feedback"></div>
+        <button class="btn hidden" id="nextBtn">পরের প্রশ্ন ➡️</button>
+        <p class="kbd-hint">⌨️ কীবোর্ডে ১/২/৩/৪ চেপেও উত্তর দেওয়া যাবে</p>
+      </div>
     </div>
-    <button class="btn secondary" id="quitBtn">খেলা ছেড়ে দিন</button>
+    <button class="btn secondary small" id="quitBtn">✖️ খেলা ছেড়ে দিন</button>
   </div>
 
   <!-- Result -->
   <div id="result" class="hidden">
     <div class="card result">
-      <div style="font-size:44px" id="resEmoji">🏆</div>
-      <div class="big" id="resScore">০</div>
-      <p id="resText"></p>
+      <div style="font-size:48px" id="resEmoji">🏆</div>
+      <div><span class="rankbadge" id="rankBadge">🏅 বিসিএস যোদ্ধা</span></div>
+      <div class="ringwrap">
+        <svg width="178" height="178" viewBox="0 0 178 178">
+          <defs><linearGradient id="ringgrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#7c3aed"/><stop offset="55%" stop-color="#db2777"/><stop offset="100%" stop-color="#f59e0b"/>
+          </linearGradient></defs>
+          <circle class="ringbg" cx="89" cy="89" r="78"></circle>
+          <circle class="ringfg" id="ringFg" cx="89" cy="89" r="78" stroke-dasharray="490" stroke-dashoffset="490"></circle>
+        </svg>
+        <div class="ringcenter"><span class="pct" id="resPct">০%</span><span class="lbl">সঠিক উত্তর</span></div>
+      </div>
+      <div class="resgrid">
+        <div class="resbox g"><div class="n" id="resCorrect">০</div><div class="t">✅ সঠিক</div></div>
+        <div class="resbox r"><div class="n" id="resWrong">০</div><div class="t">❌ ভুল / বাদ</div></div>
+        <div class="resbox v"><div class="n" id="resScore">০</div><div class="t">🏅 মোট স্কোর</div></div>
+        <div class="resbox" style="background:linear-gradient(135deg,#b8860b,#d4af37);color:#1c1607"><div class="n" id="resTime">০০:০০</div><div class="t">⏳ মোট সময়</div></div>
+      </div>
+      <p class="msg" id="resText"></p>
       <div class="row">
         <button class="btn" id="againBtn">🔁 আবার খেলুন</button>
         <button class="btn secondary" id="homeBtn">🏠 হোম</button>
       </div>
-      <button class="btn secondary" id="shareBtn" style="margin-top:10px">📋 স্কোর কপি করে শেয়ার করুন</button>
+      <button class="btn secondary small" id="shareBtn" style="margin-top:10px">📋 স্কোর কপি করে শেয়ার করুন</button>
+      <div class="review" id="reviewBox"></div>
     </div>
   </div>
 
@@ -137,30 +415,169 @@
   var BN='০১২৩৪৫৬৭৮৯';
   function bn(n){return String(n).replace(/\d/g,function(d){return BN[d];});}
   var ALL=(window.QUESTIONS||[]).slice();
-  var selCat='সব বিষয়', selExam='সব পরীক্ষা', selCount=10;
-  var quiz=[], idx=0, score=0, correct=0, streak=0, bestStreak=0, timer=null, timeLeft=30, answered=false;
+  var mode='practice', selCat='সব বিষয়', selExam='সব পরীক্ষা', selCount=10;
+  var quiz=[], idx=0, score=0, correct=0, streak=0, bestStreak=0, fiftyUsed=false, history=[];
+  var answered=false, timer=null, elapsedTimer=null, startTime=0, totalSec=0;
+  var soundOn=true; try{soundOn=localStorage.getItem('bcsQuizSound')!=='off';}catch(e){}
+  var audioCtx=null;
+  function drawSound(){var b=document.getElementById('soundBtn');if(b)b.textContent=soundOn?'🔊':'🔇';}
+  function sfx(kind){
+    if(!soundOn)return;
+    try{
+      audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==='suspended')audioCtx.resume();
+      var notes={click:[660],tick:[880],right:[660,880],wrong:[220,165],win:[523,659,784,1047]}[kind]||[660];
+      notes.forEach(function(f,i){
+        var o=audioCtx.createOscillator(),g=audioCtx.createGain(),t=audioCtx.currentTime+i*0.09;
+        o.type='sine';o.frequency.value=f;
+        g.gain.setValueAtTime(0.12,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.16);
+        o.connect(g);g.connect(audioCtx.destination);o.start(t);o.stop(t+0.17);
+      });
+    }catch(e){}
+  }
+  (function(){var b=document.getElementById('soundBtn');if(b)b.onclick=function(){
+    soundOn=!soundOn;try{localStorage.setItem('bcsQuizSound',soundOn?'on':'off');}catch(e){}
+    drawSound();if(soundOn)sfx('click');
+  };})();
+  var CAT_COLOR={'বাংলা ভাষা ও সাহিত্য':'#7c3aed','ইংরেজি ভাষা ও সাহিত্য':'#2563eb',
+    'বাংলাদেশ বিষয়াবলি':'#059669','আন্তর্জাতিক বিষয়াবলি':'#0891b2',
+    'ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা':'#16a34a','সাধারণ বিজ্ঞান':'#7c3aed',
+    'কম্পিউটার ও তথ্যপ্রযুক্তি':'#4f46e5','গাণিতিক যুক্তি':'#ea580c',
+    'মানসিক দক্ষতা':'#db2777','নৈতিকতা, মূল্যবোধ ও সুশাসন':'#d97706'};
+  var CAT_ICON={'বাংলা ভাষা ও সাহিত্য':'📖','ইংরেজি ভাষা ও সাহিত্য':'🔤','বাংলাদেশ বিষয়াবলি':'🇧🇩',
+    'আন্তর্জাতিক বিষয়াবলি':'🌍','ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা':'🗺️','সাধারণ বিজ্ঞান':'🔬',
+    'কম্পিউটার ও তথ্যপ্রযুক্তি':'💻','গাণিতিক যুক্তি':'🧮','মানসিক দক্ষতা':'🧠','নৈতিকতা, মূল্যবোধ ও সুশাসন':'⚖️'};
 
+  var CAT_SVG={
+    'সব বিষয়':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.6L20.5 9.3l-4.4 4.1 1.1 6L12 16.5 6.8 19.4l1.1-6L3.5 9.3l6-.7z"/></svg>',
+    'বাংলা ভাষা ও সাহিত্য':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6c-1.8-1.6-4.2-2.4-7-2.4v14c2.8 0 5.2.8 7 2.4 1.8-1.6 4.2-2.4 7-2.4v-14c-2.8 0-5.2.8-7 2.4z"/><path d="M12 6v14"/></svg>',
+    'ইংরেজি ভাষা ও সাহিত্য':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.6 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.6-4-9s1.3-6.4 4-9z"/></svg>',
+    'বাংলাদেশ বিষয়াবলি':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5" fill="rgba(255,255,255,.25)"/><circle cx="10.5" cy="8" r="1.7" fill="#fff" stroke="none"/></svg>',
+    'আন্তর্জাতিক বিষয়াবলি':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg>',
+    'ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>',
+    'সাধারণ বিজ্ঞান':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4M10 3v6L4.5 19a2 2 0 001.8 3h11.4a2 2 0 001.8-3L14 9V3"/><path d="M7.5 15h9"/></svg>',
+    'কম্পিউটার ও তথ্যপ্রযুক্তি':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M2.5 20.5h19M9.5 8.5L7 11l2.5 2.5M14.5 8.5L17 11l-2.5 2.5"/></svg>',
+    'গাণিতিক যুক্তি':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7"/><circle cx="8.7" cy="12" r=".4" fill="#fff"/><circle cx="12" cy="12" r=".4" fill="#fff"/><circle cx="15.3" cy="12" r=".4" fill="#fff"/><circle cx="8.7" cy="15.5" r=".4" fill="#fff"/><circle cx="12" cy="15.5" r=".4" fill="#fff"/><circle cx="15.3" cy="15.5" r=".4" fill="#fff"/></svg>',
+    'মানসিক দক্ষতা':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 4a3.5 3.5 0 00-3.4 4.2A4 4 0 004 12a4 4 0 002.2 3.6A3.5 3.5 0 009.5 20z"/><path d="M14.5 4a3.5 3.5 0 013.4 4.2A4 4 0 0120 12a4 4 0 01-2.2 3.6A3.5 3.5 0 0114.5 20z"/><path d="M12 4v16"/></svg>',
+    'নৈতিকতা, মূল্যবোধ ও সুশাসন':'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M12 6H5m7 0h7"/><path d="M5 6l-2.5 6a3.4 3.4 0 007 0L7 6M19 6l-2.5 6a3.4 3.4 0 007 0L21 6"/></svg>'
+  };
+  var CAT_GRAD={
+    'সব বিষয়':'linear-gradient(140deg,#f59e0b,#db2777 55%,#7c3aed)',
+    'বাংলা ভাষা ও সাহিত্য':'linear-gradient(140deg,#8b5cf6,#6d28d9 55%,#4c1d95)',
+    'ইংরেজি ভাষা ও সাহিত্য':'linear-gradient(140deg,#38bdf8,#2563eb 55%,#1e3a8a)',
+    'বাংলাদেশ বিষয়াবলি':'linear-gradient(140deg,#34d399,#059669 55%,#065f46)',
+    'আন্তর্জাতিক বিষয়াবলি':'linear-gradient(140deg,#22d3ee,#0891b2 55%,#155e75)',
+    'ভূগোল, পরিবেশ ও দুর্যোগ ব্যবস্থাপনা':'linear-gradient(140deg,#4ade80,#16a34a 55%,#14532d)',
+    'সাধারণ বিজ্ঞান':'linear-gradient(140deg,#a78bfa,#7c3aed 55%,#581c87)',
+    'কম্পিউটার ও তথ্যপ্রযুক্তি':'linear-gradient(140deg,#818cf8,#4f46e5 55%,#312e81)',
+    'গাণিতিক যুক্তি':'linear-gradient(140deg,#fbbf24,#f97316 55%,#9a3412)',
+    'মানসিক দক্ষতা':'linear-gradient(140deg,#f472b6,#db2777 55%,#831843)',
+    'নৈতিকতা, মূল্যবোধ ও সুশাসন':'linear-gradient(140deg,#facc15,#d97706 55%,#92400e)'
+  };
+  drawSound();
+
+  /* ---------- floating star / question-mark background ---------- */
+  (function(){
+    var cv=document.getElementById('stars'),ctx=cv.getContext('2d'),W,H,parts=[];
+    var glyphs=['?','★','✦','?','•','✧','📚','🎓','✏️','💡','🏆','?'];
+    var colors=['rgba(255,255,255,','rgba(253,230,138,','rgba(196,181,253,','rgba(249,168,212,'];
+    function resize(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+    resize();addEventListener('resize',resize);
+    for(var i=0;i<135;i++)parts.push({
+      x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+      s:10+Math.random()*24,v:.18+Math.random()*.5,drift:(Math.random()-.5)*.35,
+      g:glyphs[i%glyphs.length],c:colors[i%colors.length],a:.14+Math.random()*.4,ph:Math.random()*6.28});
+    (function loop(t){
+      ctx.clearRect(0,0,W,H);
+      parts.forEach(function(p){
+        p.y-=p.v;p.x+=p.drift+Math.sin(t/1400+p.ph)*.22;
+        if(p.y<-30){p.y=H+30;p.x=Math.random()*W;}
+        if(p.x<-30)p.x=W+30;if(p.x>W+30)p.x=-30;
+        ctx.font='700 '+p.s+'px sans-serif';
+        ctx.fillStyle=p.c+(p.a*(0.65+0.35*Math.sin(t/700+p.ph)))+')';
+        ctx.fillText(p.g,p.x,p.y);
+      });
+      requestAnimationFrame(loop);
+    })(0);
+  })();
+
+
+  function fmtTime(sec){
+    sec=Math.max(0,Math.round(sec));
+    var m=Math.floor(sec/60),ss=sec%60;
+    return bn(String(m).padStart(2,'0'))+':'+bn(String(ss).padStart(2,'0'));
+  }
+  function fmtTimeWords(sec){
+    sec=Math.max(0,Math.round(sec));
+    var m=Math.floor(sec/60),ss=sec%60;
+    if(m===0)return bn(ss)+' সেকেন্ড';
+    return bn(m)+' মিনিট '+bn(ss)+' সেকেন্ড';
+  }
   function uniq(key){
     var seen={},out=[];
     ALL.forEach(function(q){var v=q[key];if(v&&!seen[v]){seen[v]=1;out.push(v);}});
     return out;
   }
-  function chips(elId,items,current,onPick){
+  function countBy(key,val){return ALL.filter(function(q){return q[key]===val;}).length;}
+  function chips(elId,items,current,onPick,labelFn){
     var el=document.getElementById(elId);el.innerHTML='';
     items.forEach(function(it){
       var b=document.createElement('button');
       b.className='chip'+(it===current?' on':'');
-      b.textContent=typeof it==='number'?bn(it)+'টি':it;
-      b.onclick=function(){onPick(it);};
+      b.innerHTML=labelFn(it);
+      b.onclick=function(){sfx('click');onPick(it);};
       el.appendChild(b);
     });
   }
   function renderSetup(){
-    chips('catChips',['সব বিষয়'].concat(uniq('category')),selCat,function(v){selCat=v;renderSetup();});
-    chips('examChips',['সব পরীক্ষা'].concat(uniq('exam')),selExam,function(v){selExam=v;renderSetup();});
-    chips('countChips',[10,20,30,50],selCount,function(v){selCount=v;renderSetup();});
-    var pool=filtered();
-    document.getElementById('setupMsg').textContent='এই বাছাইয়ে মোট '+bn(pool.length)+'টি প্রশ্ন আছে।';
+    document.querySelectorAll('#modeBox .mode').forEach(function(b){
+      b.classList.toggle('on',b.getAttribute('data-mode')===mode);
+    });
+    var daily=mode==='daily';
+    document.getElementById('catCard').classList.toggle('hidden',daily);
+    document.getElementById('examCard').classList.toggle('hidden',daily);
+    document.getElementById('countCard').classList.toggle('hidden',daily);
+    /* category cards */
+    var grid=document.getElementById('catGrid');grid.innerHTML='';
+    ['সব বিষয়'].concat(uniq('category')).forEach(function(it){
+      var b=document.createElement('button');
+      b.className='catcard'+(it===selCat?' on':'');
+      b.style.background=it==='সব বিষয়'
+        ?'linear-gradient(135deg,#6d28d9,#db2777 60%,#f59e0b)':(CAT_GRAD[it]||'#7c3aed');
+      var n=it==='সব বিষয়'?ALL.length:countBy('category',it);
+      b.innerHTML='<span class="ci">'+(CAT_SVG[it]||CAT_SVG['সব বিষয়'])+'</span>'+
+        '<span class="ct"></span><span class="cn">'+bn(n)+'টি প্রশ্ন</span><span class="cgo">খেলুন →</span>';
+      b.querySelector('.ct').textContent=it;
+      b.onclick=function(){sfx('click');selCat=it;renderSetup();};
+      grid.appendChild(b);
+    });
+    chips('examChips',['সব পরীক্ষা'].concat(uniq('exam')),selExam,function(v){selExam=v;renderSetup();},
+      function(it){
+        if(it==='সব পরীক্ষা')return '🌟 সব পরীক্ষা';
+        return it+' <small>'+bn(countBy('exam',it))+'</small>';
+      });
+    chips('countChips',[10,20,30,50,100,150,200,'all'],selCount,function(v){selCount=v;renderSetup();},
+      function(it){return it==='all'?'🌟 সবগুলো প্রশ্ন':'🎯 '+bn(it)+'টি প্রশ্ন';});
+    var msg=document.getElementById('setupMsg');
+    if(mode==='daily'){
+      var d=new Date();
+      msg.textContent='📅 আজকের চ্যালেঞ্জ: '+bn(d.getDate())+'/'+bn(d.getMonth()+1)+'/'+bn(d.getFullYear())+' — সবার জন্য একই ১০টি প্রশ্ন।';
+    }else if(mode==='model'){
+      msg.textContent='📝 মডেল টেস্ট: এই বাছাইয়ে '+bn(filtered().length)+'টি প্রশ্ন আছে। ভুল উত্তরে −৫ পয়েন্ট (নেগেটিভ মার্কিং)।';
+    }else{
+      msg.textContent='এই বাছাইয়ে মোট '+bn(filtered().length)+'টি প্রশ্ন আছে।';
+    }
+    showBest();
+  }
+  document.querySelectorAll('#modeBox .mode').forEach(function(b){
+    b.onclick=function(){sfx('click');mode=b.getAttribute('data-mode');renderSetup();};
+  });
+  function showBest(){
+    var best=0;try{best=+localStorage.getItem('bcsQuizBest')||0;}catch(e){}
+    if(best>0){
+      document.getElementById('statBest').classList.remove('hidden');
+      document.getElementById('bestVal').textContent=bn(best);
+    }
   }
   function filtered(){
     return ALL.filter(function(q){
@@ -172,6 +589,12 @@
     for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
     return a;
   }
+  function seededShuffle(a,seed){
+    var s=seed;
+    function rnd(){s=(s*1103515245+12345)%2147483648;return s/2147483648;}
+    for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+    return a;
+  }
   function show(id){
     ['setup','game','result'].forEach(function(s){
       document.getElementById(s).classList.toggle('hidden',s!==id);
@@ -179,34 +602,60 @@
     window.scrollTo({top:0,behavior:'smooth'});
   }
   function start(){
-    var pool=shuffle(filtered().slice());
+    sfx('click');
+    var pool,count;
+    if(mode==='daily'){
+      var d=new Date();
+      var seed=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+      pool=seededShuffle(ALL.slice(),seed);count=10;
+    }else{
+      pool=shuffle(filtered().slice());count=(selCount==='all'?pool.length:selCount);
+    }
     if(!pool.length){alert('এই বাছাইয়ে কোনো প্রশ্ন নেই।');return;}
-    quiz=pool.slice(0,Math.min(selCount,pool.length)).map(function(q){
+    quiz=pool.slice(0,Math.min(count,pool.length)).map(function(q){
       var opts=q.options.map(function(text,i){return {text:text,ok:i===q.answerIndex};});
       return {question:q.question,category:q.category,exam:q.exam,year:q.year,options:shuffle(opts)};
     });
-    idx=0;score=0;correct=0;streak=0;bestStreak=0;
+    idx=0;score=0;correct=0;streak=0;bestStreak=0;fiftyUsed=false;history=[];
+    startTime=Date.now();totalSec=0;
+    document.getElementById('elapsedTxt').textContent='০০:০০';
+    clearInterval(elapsedTimer);
+    elapsedTimer=setInterval(function(){
+      document.getElementById('elapsedTxt').textContent=fmtTime((Date.now()-startTime)/1000);
+    },500);
     show('game');renderQ();
   }
   function renderQ(){
     answered=false;
     var q=quiz[idx];
-    document.getElementById('scoreTxt').textContent='স্কোর: '+bn(score);
+    var body=document.getElementById('qBody');
+    body.classList.remove('slidein');void body.offsetWidth;body.classList.add('slidein');
+    document.getElementById('scoreTxt').textContent=bn(score);
     document.getElementById('streakTxt').textContent=streak>=2?'🔥 টানা '+bn(streak)+'টি সঠিক':'';
     document.getElementById('qCountTxt').textContent='প্রশ্ন '+bn(idx+1)+'/'+bn(quiz.length);
     document.getElementById('progFill').style.width=(idx/quiz.length*100)+'%';
-    document.getElementById('qCat').textContent=q.category;
-    document.getElementById('qExam').textContent=(q.exam||'')+(q.year?' ('+bn(q.year)+')':'');
+    var cat=document.getElementById('qCat');
+    cat.textContent=(CAT_ICON[q.category]||'📌')+' '+q.category;
+    cat.style.background=CAT_COLOR[q.category]||'#7c3aed';
+    document.getElementById('qExam').textContent='🗓️ '+(q.exam||'')+(q.year?' ('+bn(q.year)+')':'');
+    var qm=document.getElementById('qMode');
+    if(mode==='model'){qm.textContent='📝 মডেল টেস্ট';qm.classList.remove('hidden');}
+    else if(mode==='daily'){qm.textContent='📅 দৈনিক চ্যালেঞ্জ';qm.classList.remove('hidden');}
+    else qm.classList.add('hidden');
     document.getElementById('qText').textContent=q.question;
     document.getElementById('feedback').textContent='';
     document.getElementById('nextBtn').classList.add('hidden');
+    var fifty=document.getElementById('fiftyBtn');
+    fifty.disabled=fiftyUsed;
+    fifty.textContent=fiftyUsed?'✂️ ৫০:৫০ ব্যবহার হয়ে গেছে':'✂️ ৫০:৫০ লাইফলাইন';
+    document.getElementById('skipBtn').disabled=false;
     var box=document.getElementById('opts');box.innerHTML='';
     var keys=['ক','খ','গ','ঘ'];
     q.options.forEach(function(o,i){
       var b=document.createElement('button');
       b.className='opt';
-      b.innerHTML='<span class="k">'+keys[i]+'</span><span></span>';
-      b.children[1].textContent=o.text;
+      b.innerHTML='<span class="k">'+keys[i]+'</span><span class="t"></span><span class="mark"></span>';
+      b.querySelector('.t').textContent=o.text;
       b.onclick=function(){answer(i,b);};
       box.appendChild(b);
     });
@@ -214,8 +663,11 @@
   }
   function startTimer(){
     clearInterval(timer);timeLeft=30;drawTimer();
+    var lastSec=30;
     timer=setInterval(function(){
       timeLeft-=0.1;
+      var sec=Math.ceil(timeLeft);
+      if(sec!==lastSec){lastSec=sec;if(sec<=5&&sec>0){sfx('tick');document.querySelector('#game .card').classList.add('danger');}}
       if(timeLeft<=0){timeLeft=0;drawTimer();clearInterval(timer);if(!answered)answer(-1,null);}
       else drawTimer();
     },100);
@@ -223,69 +675,180 @@
   function drawTimer(){
     var fill=document.getElementById('timerFill');
     fill.style.width=(timeLeft/30*100)+'%';
-    fill.style.background=timeLeft<=10?'#dc2626':'#16a34a';
-    document.getElementById('timerTxt').textContent='⏱️ '+bn(Math.ceil(timeLeft))+' সেকেন্ড';
+    fill.className=timeLeft<=10?'low':'';
+    var fg=document.getElementById('tcFg');
+    fg.style.strokeDashoffset=String(138.2*(1-timeLeft/30));
+    fg.setAttribute('class','tc-fg'+(timeLeft<=10?' low':''));
+    var num=document.getElementById('tcNum');
+    num.textContent=bn(Math.ceil(timeLeft));
+    num.style.color=timeLeft<=10?'#dc2626':'';
+  }
+  function confetti(n){
+    var colors=['#7c3aed','#db2777','#f59e0b','#22c55e','#22d3ee','#f472b6'];
+    for(var i=0;i<n;i++){
+      var d=document.createElement('div');
+      d.className='confetti';
+      var s=6+Math.random()*9;
+      d.style.width=s+'px';d.style.height=(s*0.55)+'px';
+      d.style.left=(Math.random()*100)+'vw';
+      d.style.background=colors[i%colors.length];
+      d.style.animationDuration=(1.6+Math.random()*1.7)+'s';
+      d.style.animationDelay=(Math.random()*0.35)+'s';
+      document.body.appendChild(d);
+      (function(el){setTimeout(function(){el.remove();},3900);})(d);
+    }
+  }
+  function countUp(el,to){
+    var from=0,startT=null;
+    function step(t){
+      if(!startT)startT=t;
+      var p=Math.min(1,(t-startT)/750);
+      el.textContent=bn(Math.round(from+(to-from)*p));
+      if(p<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
   }
   function answer(i,btn){
     if(answered)return;answered=true;clearInterval(timer);
+    document.querySelector('#game .card').classList.remove('danger');
     var q=quiz[idx];
     var buttons=document.querySelectorAll('#opts .opt');
+    var rightText='';
     buttons.forEach(function(b,j){
       b.disabled=true;
-      if(q.options[j].ok)b.classList.add('correct');
+      if(q.options[j].ok){b.classList.add('correct');b.querySelector('.mark').textContent='✔';rightText=q.options[j].text;}
     });
+    document.getElementById('fiftyBtn').disabled=true;
+    document.getElementById('skipBtn').disabled=true;
     var fb=document.getElementById('feedback');
+    var chosenText=i>=0?q.options[i].text:null;
     if(i>=0&&q.options[i].ok){
       correct++;streak++;bestStreak=Math.max(bestStreak,streak);
       var pts=10+Math.floor(timeLeft/3)+(streak>=3?5:0);
       score+=pts;
       fb.style.color='#16a34a';
-      fb.textContent='✅ সঠিক উত্তর! +'+bn(pts)+' পয়েন্ট';
+      fb.textContent='🎉 সঠিক উত্তর! +'+bn(pts)+' পয়েন্ট'+(streak>=3?' (স্ট্রিক বোনাসসহ 🔥)':'');
+      sfx('right');confetti(58);
+      var sb=document.querySelector('.scorebox');
+      sb.classList.remove('scorepop');void sb.offsetWidth;sb.classList.add('scorepop');
+      if(btn){var r=btn.getBoundingClientRect(),ring=document.createElement('div');
+        ring.className='burst';ring.style.width=ring.style.height='74px';
+        ring.style.left=(r.left+r.width/2)+'px';ring.style.top=(r.top+r.height/2)+'px';
+        document.body.appendChild(ring);setTimeout(function(){ring.remove();},800);}
+      if(navigator.vibrate)navigator.vibrate(35);
     }else{
       streak=0;
-      if(btn)btn.classList.add('wrong');
+      if(btn){btn.classList.add('wrong');btn.querySelector('.mark').textContent='✘';}
       fb.style.color='#dc2626';
-      fb.textContent=i<0?'⏰ সময় শেষ! সঠিক উত্তর সবুজে দেখানো হয়েছে।':'❌ ভুল হয়েছে। সঠিক উত্তর সবুজে দেখানো হয়েছে।';
+      var neg=(mode==='model'&&i>=0)?' −৫ পয়েন্ট (নেগেটিভ মার্কিং)।':'';
+      if(mode==='model'&&i>=0)score=Math.max(0,score-5);
+      fb.textContent=(i===-2?'⏭️ প্রশ্নটি এড়িয়ে গেলেন। সঠিক উত্তর সবুজে দেখানো হয়েছে।':
+        i<0?'⏰ সময় শেষ! সঠিক উত্তর সবুজে দেখানো হয়েছে।':
+        '❌ ভুল হয়েছে। সঠিক উত্তর সবুজে দেখানো হয়েছে।')+neg;
+      sfx('wrong');
+      if(navigator.vibrate)navigator.vibrate([60,40,60]);
     }
-    document.getElementById('scoreTxt').textContent='স্কোর: '+bn(score);
-    document.getElementById('streakTxt').textContent=streak>=2?'🔥 টানা '+bn(streak)+'টি সঠিক':'';
+    history.push({q:q.question,chosen:chosenText,right:rightText,ok:!!(i>=0&&q.options[i].ok),exam:q.exam});
+    document.getElementById('scoreTxt').textContent=bn(score);
+    var stEl=document.getElementById('streakTxt');stEl.textContent=streak>=2?'🔥 টানা '+bn(streak)+'টি সঠিক':'';stEl.className='streak'+(streak>=4?' big':'');
+    document.getElementById('progFill').style.width=((idx+1)/quiz.length*100)+'%';
     var next=document.getElementById('nextBtn');
-    next.textContent=idx+1>=quiz.length?'ফলাফল দেখুন 🏁':'পরের প্রশ্ন ➡️';
+    next.textContent=idx+1>=quiz.length?'🏁 ফলাফল দেখুন':'পরের প্রশ্ন ➡️';
     next.classList.remove('hidden');
   }
   function finish(){
+    clearInterval(elapsedTimer);
+    totalSec=(Date.now()-startTime)/1000;
     show('result');
+    document.getElementById('resTime').textContent=fmtTime(totalSec);
     var pct=Math.round(correct/quiz.length*100);
     document.getElementById('resEmoji').textContent=pct>=80?'🏆':pct>=60?'🎉':pct>=40?'👍':'💪';
-    document.getElementById('resScore').textContent=bn(score)+' পয়েন্ট';
+    document.getElementById('rankBadge').textContent=
+      pct>=90?'👑 ক্যাডার প্রত্যাশী':pct>=80?'🏆 বিসিএস যোদ্ধা':pct>=60?'🎖️ মেধাবী পরীক্ষার্থী':
+      pct>=40?'📚 অনুশীলনরত শিক্ষার্থী':'🌱 নবীন শিক্ষার্থী';
+    document.getElementById('resPct').textContent=bn(pct)+'%';
+    countUp(document.getElementById('resCorrect'),correct);
+    countUp(document.getElementById('resWrong'),quiz.length-correct);
+    countUp(document.getElementById('resScore'),score);
+    var ring=document.getElementById('ringFg');
+    ring.style.strokeDashoffset='490';
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      ring.style.strokeDashoffset=String(490-(490*pct/100));
+    });});
+    var best=0;try{best=+localStorage.getItem('bcsQuizBest')||0;}catch(e){}
+    var newBest=score>best;
+    if(newBest){try{localStorage.setItem('bcsQuizBest',String(score));}catch(e){}}
     document.getElementById('resText').textContent=
-      bn(quiz.length)+'টি প্রশ্নের মধ্যে '+bn(correct)+'টি সঠিক ('+bn(pct)+'%)'+
-      (bestStreak>=3?' • সেরা টানা সঠিক: '+bn(bestStreak)+'টি':'')+'। '+
+      bn(quiz.length)+'টি প্রশ্নের মধ্যে '+bn(correct)+'টি সঠিক • ⏳ মোট সময় লেগেছে '+fmtTimeWords(totalSec)+' (প্রতি প্রশ্নে গড়ে '+bn(Math.round(totalSec/quiz.length))+' সেকেন্ড)'+
+      (bestStreak>=3?' • সেরা টানা সঠিক: '+bn(bestStreak)+'টি 🔥':'')+
+      (newBest?' • ⭐ নতুন সেরা স্কোর!':'')+' '+
       (pct>=80?'অসাধারণ! বিসিএসের জন্য আপনি দারুণ প্রস্তুত।':
        pct>=60?'খুব ভালো! আরেকটু অনুশীলনেই শীর্ষে পৌঁছাবেন।':
        pct>=40?'ভালো শুরু! নিয়মিত অনুশীলন করুন।':
        'হাল ছাড়বেন না — প্রতিদিন খেললেই উন্নতি হবে।');
+    if(pct>=60){confetti(110);sfx('win');}
+    var rb=document.getElementById('reviewBox');
+    var wrongs=history.filter(function(h){return !h.ok;});
+    var html='<h3>📝 উত্তর পর্যালোচনা</h3>';
+    if(!wrongs.length){
+      html+='<p style="color:#16a34a;font-weight:700">সব উত্তর সঠিক! পর্যালোচনার কিছু নেই। 🎉</p>';
+    }else{
+      wrongs.forEach(function(){html+='<div class="revitem"><div class="q"></div><div class="a"></div></div>';});
+    }
+    rb.innerHTML=html;
+    if(wrongs.length){
+      var items=rb.querySelectorAll('.revitem');
+      wrongs.forEach(function(h,i){
+        items[i].querySelector('.q').textContent=h.q+' ('+(h.exam||'')+')';
+        items[i].querySelector('.a').innerHTML=
+          (h.chosen?'আপনার উত্তর: <span class="bad"></span> • ':'')+'সঠিক উত্তর: <b></b>';
+        if(h.chosen)items[i].querySelector('.bad').textContent=h.chosen;
+        items[i].querySelector('b').textContent=h.right;
+      });
+    }
   }
   document.getElementById('startBtn').onclick=start;
   document.getElementById('nextBtn').onclick=function(){
-    idx++;
+    sfx('click');idx++;
     if(idx>=quiz.length)finish();else renderQ();
   };
-  document.getElementById('quitBtn').onclick=function(){clearInterval(timer);show('setup');};
+  document.getElementById('fiftyBtn').onclick=function(){
+    if(answered||fiftyUsed)return;
+    sfx('click');
+    fiftyUsed=true;this.disabled=true;this.textContent='✂️ ৫০:৫০ ব্যবহার হয়ে গেছে';
+    var q=quiz[idx];
+    var wrongIdx=q.options.map(function(o,i){return o.ok?-1:i;}).filter(function(i){return i>=0;});
+    shuffle(wrongIdx);
+    var buttons=document.querySelectorAll('#opts .opt');
+    wrongIdx.slice(0,2).forEach(function(i){buttons[i].disabled=true;buttons[i].classList.add('faded');});
+  };
+  document.getElementById('skipBtn').onclick=function(){if(!answered)answer(-2,null);};
+  document.getElementById('quitBtn').onclick=function(){clearInterval(timer);clearInterval(elapsedTimer);show('setup');renderSetup();};
   document.getElementById('againBtn').onclick=start;
   document.getElementById('homeBtn').onclick=function(){show('setup');renderSetup();};
   document.getElementById('shareBtn').onclick=function(){
-    var txt='🏆 বিসিএস কুইজ গেমে আমার স্কোর: '+bn(score)+' পয়েন্ট ('+bn(correct)+'/'+bn(quiz.length)+' সঠিক)। তুমি কত পাও, খেলে দেখো!';
+    var txt='🏆 বিসিএস কুইজ গেমে আমার স্কোর: '+bn(score)+' পয়েন্ট ('+bn(correct)+'/'+bn(quiz.length)+' সঠিক)। তুমি কত পাও, খেলে দেখো: https://md-abdullah-dev.github.io/bcs-quiz/';
     if(navigator.clipboard)navigator.clipboard.writeText(txt);
     this.textContent='✅ কপি হয়েছে!';
     var btn=this;setTimeout(function(){btn.textContent='📋 স্কোর কপি করে শেয়ার করুন';},2000);
   };
-  document.getElementById('statTotal').textContent='মোট প্রশ্ন: '+bn(ALL.length)+'টি';
-  document.getElementById('statExams').textContent='পরীক্ষা: '+uniq('exam').join(', ');
+  document.addEventListener('keydown',function(e){
+    if(document.getElementById('game').classList.contains('hidden'))return;
+    if(!answered&&['1','2','3','4'].indexOf(e.key)>=0){
+      var i=+e.key-1,buttons=document.querySelectorAll('#opts .opt');
+      if(buttons[i]&&!buttons[i].disabled)answer(i,buttons[i]);
+    }else if(answered&&(e.key==='Enter'||e.key===' ')){
+      e.preventDefault();document.getElementById('nextBtn').click();
+    }
+  });
+  document.getElementById('statTotal').textContent=bn(ALL.length)+'টি';
+  document.getElementById('statExams').textContent=bn(uniq('exam').length)+'টি পরীক্ষা';
+  if(!ALL.length){
+    document.getElementById('catGrid').innerHTML='<p style="color:#fca5a5;font-weight:700">⚠️ প্রশ্ন লোড হয়নি। ফাইলটি আবার ডাউনলোড করে খুলুন।</p>';
+  }
   renderSetup();
 })();
 </script>
-
 <script>
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
 (function(){
@@ -305,5 +868,157 @@ if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch
   };
 })();
 </script>
+
+<style>
+/* ===== PREMIUM V4 — ultra polish ===== */
+::selection{background:#d4af37;color:#1c1607}
+::-webkit-scrollbar{width:11px}::-webkit-scrollbar-track{background:#0a0a22}
+::-webkit-scrollbar-thumb{background:linear-gradient(#b8860b,#7c3aed);border-radius:99px;border:2.5px solid #0a0a22}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 0%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.hero{border:none;padding:42px 20px 30px}
+.hero .frame{position:absolute;inset:0;border-radius:28px;padding:2px;pointer-events:none;
+  background:conic-gradient(from var(--ang,0deg),#d4af37,#7c3aed,#db2777,#f9e7b2,#d4af37);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;animation:spinborder 7s linear infinite}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spinborder{to{--ang:360deg}}
+.prembadge{display:inline-block;letter-spacing:3.5px;font-size:11.5px;font-weight:800;color:#1c1607;
+  background:linear-gradient(95deg,#b8860b,#f9e7b2,#d4af37);padding:5px 16px 5px 19px;border-radius:999px;
+  box-shadow:0 8px 20px rgba(212,175,55,.5);margin-bottom:10px}
+.hero h1{font-size:clamp(36px,7vw,52px);letter-spacing:.5px}
+.hero p{font-size:17px}
+.ornament{color:#d4af37;letter-spacing:7px;font-size:14px;margin-top:13px;opacity:.95}
+.trophy{font-size:70px;filter:drop-shadow(0 0 22px rgba(245,214,123,.75)) drop-shadow(0 10px 16px rgba(0,0,0,.45))}
+.pill{padding:7px 18px;box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.card{border-radius:26px;padding:23px;border:1px solid rgba(212,175,55,.38);
+  background:linear-gradient(165deg,rgba(255,255,255,.10),rgba(255,255,255,.04) 55%,rgba(212,175,55,.06));
+  box-shadow:0 26px 54px rgba(0,0,0,.6),0 0 34px rgba(124,58,237,.13),0 1px 0 rgba(255,255,255,.13) inset}
+.card h2{font-size:21px;letter-spacing:.3px}
+.mode{border-radius:20px;padding:18px 8px;position:relative;overflow:hidden}
+.mode::after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.30),transparent);transition:left .55s ease}
+.mode:hover::after{left:135%}
+.mode .mi{font-size:34px;filter:drop-shadow(0 5px 9px rgba(0,0,0,.4))}
+.catcard{border-radius:20px;padding:17px 14px;transform-style:preserve-3d;will-change:transform}
+.catcard .ci{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.22);
+  display:flex;align-items:center;justify-content:center;font-size:24px;
+  box-shadow:0 6px 14px rgba(0,0,0,.25),0 1px 0 rgba(255,255,255,.4) inset}
+.catcard .ct{font-size:15px;margin-top:9px}
+.catcard::before{content:"";position:absolute;top:0;left:-85%;width:42%;height:100%;z-index:1;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.38),transparent);transition:left .6s ease}
+.catcard:hover::before{left:140%}
+.chip{padding:9px 17px;backdrop-filter:blur(6px)}
+.chip.on{box-shadow:0 10px 24px rgba(212,175,55,.5),0 0 18px rgba(212,175,55,.35)}
+.btn{font-size:21px;padding:18px;border-radius:19px;animation:btnglow 2.6s ease-in-out infinite}
+@keyframes btnglow{0%,100%{box-shadow:0 16px 34px rgba(212,175,55,.42)}50%{box-shadow:0 16px 44px rgba(212,175,55,.72),0 0 30px rgba(245,214,123,.4)}}
+.btn::after{content:"";position:absolute;top:0;left:-75%;width:40%;height:100%;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);animation:shine 3.8s ease-in-out infinite}
+.btn.secondary{animation:none}
+.btn.secondary::after{display:none}
+.question{font-size:clamp(20px,3.8vw,23.5px);position:relative;padding-left:4px}
+.opt{border-radius:19px;padding:16px 16px;font-size:17px;backdrop-filter:blur(6px)}
+.opt .k{border-radius:50%;box-shadow:0 0 0 2px rgba(212,175,55,.55),0 5px 12px rgba(0,0,0,.35)}
+.opt:hover:not(:disabled){transform:translateX(7px) scale(1.008)}
+.tag{box-shadow:0 6px 14px rgba(0,0,0,.32)}
+.life{border-radius:15px;padding:12px}
+.rankbadge{font-size:17px;padding:9px 26px;letter-spacing:.4px}
+.resbox{border-radius:19px;box-shadow:0 14px 26px rgba(0,0,0,.35),0 1px 0 rgba(255,255,255,.3) inset}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);
+  animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(3.2);opacity:0}}
+footer{font-size:14px}
+</style>
+<script>
+/* premium micro-interactions: 3D tilt on category cards + button ripple */
+document.addEventListener('mousemove',function(e){
+  var c=e.target.closest?e.target.closest('.catcard'):null;
+  document.querySelectorAll('.catcard').forEach(function(el){
+    if(el!==c)el.style.transform='';
+  });
+  if(!c)return;
+  var r=c.getBoundingClientRect();
+  var x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+  c.style.transform='perspective(620px) rotateY('+(x*11)+'deg) rotateX('+(-y*11)+'deg) translateY(-3px) scale(1.02)';
+});
+document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('.btn,.mode,.chip'):null;
+  if(!b)return;
+  var r=b.getBoundingClientRect(),d=Math.max(r.width,r.height);
+  var s=document.createElement('span');s.className='ripple';
+  s.style.width=s.style.height=d+'px';
+  s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';
+  if(getComputedStyle(b).position==='static')b.style.position='relative';
+  b.style.overflow='hidden';b.appendChild(s);
+  setTimeout(function(){s.remove();},650);
+});
+</script>
+
+<style>
+/* ===== category cards premium v5 ===== */
+.catgrid{grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:13px}
+.catcard{min-height:138px;padding:18px 15px 15px;border-radius:22px;display:flex;flex-direction:column;
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:0 16px 30px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.35) inset,0 -14px 26px rgba(0,0,0,.22) inset}
+.catcard::after{right:-34px;top:-34px;width:104px;height:104px;background:radial-gradient(circle,rgba(255,255,255,.34),rgba(255,255,255,0) 68%)}
+.catcard .ci{width:52px;height:52px;border-radius:16px;background:rgba(255,255,255,.20);
+  border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(4px);
+  box-shadow:0 8px 16px rgba(0,0,0,.28),0 1px 0 rgba(255,255,255,.5) inset}
+.catcard .ci svg{width:30px;height:30px;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+.catcard .ct{font-size:15.5px;margin-top:11px;text-shadow:0 2px 7px rgba(0,0,0,.35);flex:1}
+.catcard .cn{display:inline-block;margin-top:8px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.35);
+  padding:2.5px 11px;border-radius:999px;font-size:12.5px;align-self:flex-start}
+.catcard .cgo{position:absolute;right:13px;bottom:13px;font-size:12.5px;font-weight:800;color:#fff;opacity:0;
+  transform:translateX(-5px);transition:all .22s;text-shadow:0 2px 6px rgba(0,0,0,.4)}
+.catcard:hover .cgo,.catcard.on .cgo{opacity:1;transform:none}
+.catcard.on{outline:3px solid #f5d67b;box-shadow:0 18px 36px rgba(0,0,0,.5),0 0 26px rgba(245,214,123,.45)}
+.catcard.on::before{display:none}
+</style>
+
+<style>
+/* ===== ANIMATION V6 — everything alive ===== */
+.aurora{animation:huewave 16s ease-in-out infinite alternate}
+@keyframes huewave{from{filter:hue-rotate(0deg) saturate(1)}to{filter:hue-rotate(28deg) saturate(1.25)}}
+body::after{content:"";position:fixed;inset:-40%;z-index:-1;pointer-events:none;
+  background:conic-gradient(from 0deg at 50% 50%,transparent 0deg,rgba(212,175,55,.07) 40deg,transparent 90deg,rgba(124,58,237,.08) 160deg,transparent 220deg,rgba(219,39,119,.07) 290deg,transparent 360deg);
+  animation:slowspin 46s linear infinite}
+@keyframes slowspin{to{transform:rotate(360deg)}}
+.hero{animation:heroin .85s cubic-bezier(.3,1.35,.4,1) backwards,gradmove 8s ease infinite}
+@keyframes heroin{from{opacity:0;transform:translateY(-34px) scale(.96)}to{opacity:1;transform:none}}
+.ticker{animation:cardin .7s .15s cubic-bezier(.3,1.3,.4,1) backwards}
+.card{animation:cardin .7s cubic-bezier(.3,1.3,.4,1) backwards}
+#setup .card:nth-of-type(1){animation-delay:.08s}
+#setup .card:nth-of-type(2){animation-delay:.18s}
+#setup .card:nth-of-type(3){animation-delay:.28s}
+#setup .card:nth-of-type(4){animation-delay:.38s}
+@keyframes cardin{from{opacity:0;transform:translateY(38px) scale(.975)}to{opacity:1;transform:none}}
+.mode:hover .mi{animation:wiggle .55s ease-in-out}
+.catcard:hover .ci{animation:iconbounce .6s cubic-bezier(.3,1.6,.4,1)}
+@keyframes wiggle{0%,100%{transform:rotate(0)}30%{transform:rotate(-11deg) scale(1.14)}65%{transform:rotate(9deg) scale(1.1)}}
+@keyframes iconbounce{0%{transform:translateY(0)}40%{transform:translateY(-8px) scale(1.1)}75%{transform:translateY(2px)}100%{transform:none}}
+.chip:active,.mode:active,.catcard:active{transform:scale(.96)}
+.slidein{animation:flipin .52s cubic-bezier(.3,1.3,.4,1)}
+@keyframes flipin{from{opacity:0;transform:perspective(900px) rotateY(16deg) translateX(60px) scale(.97)}to{opacity:1;transform:none}}
+.opt{animation-duration:.55s}
+.opt:hover:not(:disabled) .k{animation:wiggle .5s ease-in-out}
+.scorepop{animation:scorepop .5s cubic-bezier(.3,1.7,.4,1)}
+@keyframes scorepop{0%{transform:scale(1)}45%{transform:scale(1.22) rotate(-2deg)}100%{transform:scale(1)}}
+.streak.big{font-size:19px;text-shadow:0 0 16px rgba(249,115,22,.85)}
+#nextBtn{animation:nextpulse 1.5s ease-in-out infinite}
+@keyframes nextpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.danger{animation:danger 1s ease-in-out infinite}
+@keyframes danger{0%,100%{box-shadow:0 26px 54px rgba(0,0,0,.6),0 0 0 rgba(220,38,38,0)}50%{box-shadow:0 26px 54px rgba(0,0,0,.6),0 0 42px rgba(220,38,38,.55)}}
+.feedback{animation:cardin .4s cubic-bezier(.3,1.4,.4,1)}
+.resbox{animation:cardin .65s cubic-bezier(.3,1.4,.4,1) backwards}
+.resbox:nth-child(1){animation-delay:.1s}.resbox:nth-child(2){animation-delay:.2s}
+.resbox:nth-child(3){animation-delay:.3s}.resbox:nth-child(4){animation-delay:.4s}
+#resEmoji{display:inline-block;animation:bounce 1.8s ease-in-out infinite}
+.revitem{animation:cardin .55s cubic-bezier(.3,1.3,.4,1) backwards}
+.burst{position:fixed;z-index:61;pointer-events:none;border-radius:50%;border:3px solid #f5d67b;
+  animation:burst .75s ease-out forwards}
+@keyframes burst{from{transform:translate(-50%,-50%) scale(.25);opacity:1}to{transform:translate(-50%,-50%) scale(2.6);opacity:0}}
+</style>
+
+
 </body>
 </html>
