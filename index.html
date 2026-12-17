@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>বিসিএস কুইজ গেম — ৩০তম বিসিএস থেকে এখন পর্যন্ত আসল MCQ</title>
+<meta name="theme-color" content="#7c3aed">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta name="description" content="৩০তম বিসিএস থেকে এখন পর্যন্ত বিসিএস প্রিলিমিনারি পরীক্ষায় আসা আসল MCQ দিয়ে তৈরি কুইজ গেম। বিষয় ও সাল অনুযায়ী অনুশীলন করুন।">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#1b1e3a;--bg2:#23265a;--card:#ffffff;--text:#1e2130;--muted:#6b7086;
+    --accent:#7c3aed;--accent2:#f59e0b;--green:#16a34a;--red:#dc2626;
+  }
+  body{font-family:"Hind Siliguri","SolaimanLipi",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg),var(--bg2));min-height:100vh;color:#fff;padding:16px 12px 40px}
+  .wrap{max-width:720px;margin:0 auto}
+  .hero{text-align:center;padding:26px 16px 18px;background:linear-gradient(135deg,#7c3aed,#db2777 55%,#f59e0b);border-radius:20px;box-shadow:0 12px 32px rgba(0,0,0,.35);margin-bottom:18px}
+  .hero h1{font-size:30px;line-height:1.25}
+  .hero p{margin-top:8px;font-size:15px;opacity:.95}
+  .stats{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .pill{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:5px 14px;border-radius:999px;font-size:14px}
+  .card{background:var(--card);color:var(--text);border-radius:18px;padding:20px;box-shadow:0 10px 28px rgba(0,0,0,.30);margin-bottom:16px}
+  .card h2{font-size:18px;margin-bottom:12px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:2px solid #e3e5f0;background:#f6f7fc;color:var(--text);padding:7px 14px;border-radius:999px;font-size:14px;cursor:pointer;font-family:inherit;transition:all .15s}
+  .chip:hover{border-color:var(--accent)}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+  .btn{display:block;width:100%;padding:15px;border:none;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;font-size:18px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 8px 20px rgba(124,58,237,.4)}
+  .btn:active{transform:scale(.99)}
+  .btn.secondary{background:#eef0fa;color:var(--text);box-shadow:none}
+  .hidden{display:none!important}
+  .qmeta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-bottom:10px}
+  .tag{background:#f1eafd;color:#6d28d9;padding:3px 10px;border-radius:999px;font-weight:600}
+  .progress{height:10px;background:#e8eaf4;border-radius:999px;overflow:hidden;margin-bottom:14px}
+  .progress>div{height:100%;background:linear-gradient(90deg,#7c3aed,#db2777,#f59e0b);border-radius:999px;transition:width .3s}
+  .timerbar{height:6px;background:#e8eaf4;border-radius:999px;overflow:hidden;margin-bottom:14px}
+  .timerbar>div{height:100%;background:#16a34a;border-radius:999px}
+  .question{font-size:19px;font-weight:700;line-height:1.55;margin-bottom:16px}
+  .opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:13px 14px;margin-bottom:10px;border:2px solid #e3e5f0;border-radius:14px;background:#fbfbfe;font-size:16px;cursor:pointer;font-family:inherit;color:var(--text);line-height:1.5;transition:all .15s}
+  .opt:hover:not(:disabled){border-color:var(--accent);background:#f5f1fe}
+  .opt .k{flex:0 0 28px;height:28px;border-radius:50%;background:#eef0fa;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+  .opt.correct{border-color:var(--green);background:#e9f9ef}
+  .opt.correct .k{background:var(--green);color:#fff}
+  .opt.wrong{border-color:var(--red);background:#fdecec}
+  .opt.wrong .k{background:var(--red);color:#fff}
+  .opt:disabled{cursor:default;opacity:.92}
+  .feedback{font-size:16px;font-weight:700;margin:6px 0 14px;min-height:24px}
+  .scorebar{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:12px}
+  .result{text-align:center}
+  .result .big{font-size:52px;font-weight:800;background:linear-gradient(135deg,#7c3aed,#db2777);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .result p{color:var(--muted);margin:8px 0 18px;font-size:16px}
+  .row{display:flex;gap:10px}
+  .row .btn{flex:1}
+  footer{text-align:center;font-size:13px;opacity:.85;margin-top:22px;line-height:1.8}
+  footer b{color:#fbbf24}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>🏆 বিসিএস কুইজ গেম</h1>
+    <p>৩০তম বিসিএস থেকে এখন পর্যন্ত প্রিলিমিনারিতে আসা আসল MCQ দিয়ে অনুশীলন</p>
+    <div class="stats">
+      <span class="pill" id="statTotal">মোট প্রশ্ন: …</span>
+      <span class="pill" id="statExams">পরীক্ষা: …</span>
+      <span class="pill">প্রতি প্রশ্নে ৩০ সেকেন্ড</span>
+    </div>
+  </div>
+
+
+  <div id="installBar" class="hidden" style="background:linear-gradient(135deg,#16a34a,#059669);border-radius:14px;padding:12px 14px;margin-bottom:16px;display:flex;gap:10px;align-items:center;justify-content:space-between">
+    <span style="font-size:15px;font-weight:700">📲 অ্যাপ হিসেবে ইনস্টল করুন — অফলাইনেও খেলা যাবে</span>
+    <span style="display:flex;gap:8px">
+      <button id="installBtn" style="border:none;background:#fff;color:#065f46;font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer;font-family:inherit">ইনস্টল করুন</button>
+      <button id="installLater" style="border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;padding:8px 14px;border-radius:999px;cursor:pointer;font-family:inherit">পরে</button>
+    </span>
+  </div>
+  <!-- Setup -->
+  <div id="setup">
+    <div class="card">
+      <h2>📚 বিষয় বাছাই করুন</h2>
+      <div class="chips" id="catChips"></div>
+    </div>
+    <div class="card">
+      <h2>🗓️ পরীক্ষা / সাল বাছাই করুন</h2>
+      <div class="chips" id="examChips"></div>
+    </div>
+    <div class="card">
+      <h2>🔢 কয়টি প্রশ্ন খেলবেন?</h2>
+      <div class="chips" id="countChips"></div>
+    </div>
+    <button class="btn" id="startBtn">▶️ খেলা শুরু করুন</button>
+    <p id="setupMsg" style="text-align:center;margin-top:12px;font-size:14px"></p>
+  </div>
+
+  <!-- Game -->
+  <div id="game" class="hidden">
+    <div class="card">
+      <div class="scorebar"><span id="scoreTxt">স্কোর: ০</span><span id="streakTxt"></span><span id="qCountTxt"></span></div>
+      <div class="progress"><div id="progFill" style="width:0%"></div></div>
+      <div class="timerbar"><div id="timerFill" style="width:100%"></div></div>
+      <div class="qmeta"><span class="tag" id="qCat"></span><span id="qExam"></span><span id="timerTxt"></span></div>
+      <div class="question" id="qText"></div>
+      <div id="opts"></div>
+      <div class="feedback" id="feedback"></div>
+      <button class="btn hidden" id="nextBtn">পরের প্রশ্ন ➡️</button>
+    </div>
+    <button class="btn secondary" id="quitBtn">খেলা ছেড়ে দিন</button>
+  </div>
+
+  <!-- Result -->
+  <div id="result" class="hidden">
+    <div class="card result">
+      <div style="font-size:44px" id="resEmoji">🏆</div>
+      <div class="big" id="resScore">০</div>
+      <p id="resText"></p>
+      <div class="row">
+        <button class="btn" id="againBtn">🔁 আবার খেলুন</button>
+        <button class="btn secondary" id="homeBtn">🏠 হোম</button>
+      </div>
+      <button class="btn secondary" id="shareBtn" style="margin-top:10px">📋 স্কোর কপি করে শেয়ার করুন</button>
+    </div>
+  </div>
+
+  <footer>
+    প্রশ্নগুলো বিগত বিসিএস প্রিলিমিনারি পরীক্ষা থেকে সংগৃহীত ও যাচাই করা।<br>
+    নির্মাতা: <b>মোঃ আব্দুল্লাহ</b>
+  </footer>
+</div>
+
+<script src="questions.js"></script>
+<script>
+(function(){
+  var BN='০১২৩৪৫৬৭৮৯';
+  function bn(n){return String(n).replace(/\d/g,function(d){return BN[d];});}
+  var ALL=(window.QUESTIONS||[]).slice();
+  var selCat='সব বিষয়', selExam='সব পরীক্ষা', selCount=10;
+  var quiz=[], idx=0, score=0, correct=0, streak=0, bestStreak=0, timer=null, timeLeft=30, answered=false;
+
+  function uniq(key){
+    var seen={},out=[];
+    ALL.forEach(function(q){var v=q[key];if(v&&!seen[v]){seen[v]=1;out.push(v);}});
+    return out;
+  }
+  function chips(elId,items,current,onPick){
+    var el=document.getElementById(elId);el.innerHTML='';
+    items.forEach(function(it){
+      var b=document.createElement('button');
+      b.className='chip'+(it===current?' on':'');
+      b.textContent=typeof it==='number'?bn(it)+'টি':it;
+      b.onclick=function(){onPick(it);};
+      el.appendChild(b);
+    });
+  }
+  function renderSetup(){
+    chips('catChips',['সব বিষয়'].concat(uniq('category')),selCat,function(v){selCat=v;renderSetup();});
+    chips('examChips',['সব পরীক্ষা'].concat(uniq('exam')),selExam,function(v){selExam=v;renderSetup();});
+    chips('countChips',[10,20,30,50],selCount,function(v){selCount=v;renderSetup();});
+    var pool=filtered();
+    document.getElementById('setupMsg').textContent='এই বাছাইয়ে মোট '+bn(pool.length)+'টি প্রশ্ন আছে।';
+  }
+  function filtered(){
+    return ALL.filter(function(q){
+      return (selCat==='সব বিষয়'||q.category===selCat)&&
+             (selExam==='সব পরীক্ষা'||q.exam===selExam);
+    });
+  }
+  function shuffle(a){
+    for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+    return a;
+  }
+  function show(id){
+    ['setup','game','result'].forEach(function(s){
+      document.getElementById(s).classList.toggle('hidden',s!==id);
+    });
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function start(){
+    var pool=shuffle(filtered().slice());
+    if(!pool.length){alert('এই বাছাইয়ে কোনো প্রশ্ন নেই।');return;}
+    quiz=pool.slice(0,Math.min(selCount,pool.length)).map(function(q){
+      var opts=q.options.map(function(text,i){return {text:text,ok:i===q.answerIndex};});
+      return {question:q.question,category:q.category,exam:q.exam,year:q.year,options:shuffle(opts)};
+    });
+    idx=0;score=0;correct=0;streak=0;bestStreak=0;
+    show('game');renderQ();
+  }
+  function renderQ(){
+    answered=false;
+    var q=quiz[idx];
+    document.getElementById('scoreTxt').textContent='স্কোর: '+bn(score);
+    document.getElementById('streakTxt').textContent=streak>=2?'🔥 টানা '+bn(streak)+'টি সঠিক':'';
+    document.getElementById('qCountTxt').textContent='প্রশ্ন '+bn(idx+1)+'/'+bn(quiz.length);
+    document.getElementById('progFill').style.width=(idx/quiz.length*100)+'%';
+    document.getElementById('qCat').textContent=q.category;
+    document.getElementById('qExam').textContent=(q.exam||'')+(q.year?' ('+bn(q.year)+')':'');
+    document.getElementById('qText').textContent=q.question;
+    document.getElementById('feedback').textContent='';
+    document.getElementById('nextBtn').classList.add('hidden');
+    var box=document.getElementById('opts');box.innerHTML='';
+    var keys=['ক','খ','গ','ঘ'];
+    q.options.forEach(function(o,i){
+      var b=document.createElement('button');
+      b.className='opt';
+      b.innerHTML='<span class="k">'+keys[i]+'</span><span></span>';
+      b.children[1].textContent=o.text;
+      b.onclick=function(){answer(i,b);};
+      box.appendChild(b);
+    });
+    startTimer();
+  }
+  function startTimer(){
+    clearInterval(timer);timeLeft=30;drawTimer();
+    timer=setInterval(function(){
+      timeLeft-=0.1;
+      if(timeLeft<=0){timeLeft=0;drawTimer();clearInterval(timer);if(!answered)answer(-1,null);}
+      else drawTimer();
+    },100);
+  }
+  function drawTimer(){
+    var fill=document.getElementById('timerFill');
+    fill.style.width=(timeLeft/30*100)+'%';
+    fill.style.background=timeLeft<=10?'#dc2626':'#16a34a';
+    document.getElementById('timerTxt').textContent='⏱️ '+bn(Math.ceil(timeLeft))+' সেকেন্ড';
+  }
+  function answer(i,btn){
+    if(answered)return;answered=true;clearInterval(timer);
+    var q=quiz[idx];
+    var buttons=document.querySelectorAll('#opts .opt');
+    buttons.forEach(function(b,j){
+      b.disabled=true;
+      if(q.options[j].ok)b.classList.add('correct');
+    });
+    var fb=document.getElementById('feedback');
+    if(i>=0&&q.options[i].ok){
+      correct++;streak++;bestStreak=Math.max(bestStreak,streak);
+      var pts=10+Math.floor(timeLeft/3)+(streak>=3?5:0);
+      score+=pts;
+      fb.style.color='#16a34a';
+      fb.textContent='✅ সঠিক উত্তর! +'+bn(pts)+' পয়েন্ট';
+    }else{
+      streak=0;
+      if(btn)btn.classList.add('wrong');
+      fb.style.color='#dc2626';
+      fb.textContent=i<0?'⏰ সময় শেষ! সঠিক উত্তর সবুজে দেখানো হয়েছে।':'❌ ভুল হয়েছে। সঠিক উত্তর সবুজে দেখানো হয়েছে।';
+    }
+    document.getElementById('scoreTxt').textContent='স্কোর: '+bn(score);
+    document.getElementById('streakTxt').textContent=streak>=2?'🔥 টানা '+bn(streak)+'টি সঠিক':'';
+    var next=document.getElementById('nextBtn');
+    next.textContent=idx+1>=quiz.length?'ফলাফল দেখুন 🏁':'পরের প্রশ্ন ➡️';
+    next.classList.remove('hidden');
+  }
+  function finish(){
+    show('result');
+    var pct=Math.round(correct/quiz.length*100);
+    document.getElementById('resEmoji').textContent=pct>=80?'🏆':pct>=60?'🎉':pct>=40?'👍':'💪';
+    document.getElementById('resScore').textContent=bn(score)+' পয়েন্ট';
+    document.getElementById('resText').textContent=
+      bn(quiz.length)+'টি প্রশ্নের মধ্যে '+bn(correct)+'টি সঠিক ('+bn(pct)+'%)'+
+      (bestStreak>=3?' • সেরা টানা সঠিক: '+bn(bestStreak)+'টি':'')+'। '+
+      (pct>=80?'অসাধারণ! বিসিএসের জন্য আপনি দারুণ প্রস্তুত।':
+       pct>=60?'খুব ভালো! আরেকটু অনুশীলনেই শীর্ষে পৌঁছাবেন।':
+       pct>=40?'ভালো শুরু! নিয়মিত অনুশীলন করুন।':
+       'হাল ছাড়বেন না — প্রতিদিন খেললেই উন্নতি হবে।');
+  }
+  document.getElementById('startBtn').onclick=start;
+  document.getElementById('nextBtn').onclick=function(){
+    idx++;
+    if(idx>=quiz.length)finish();else renderQ();
+  };
+  document.getElementById('quitBtn').onclick=function(){clearInterval(timer);show('setup');};
+  document.getElementById('againBtn').onclick=start;
+  document.getElementById('homeBtn').onclick=function(){show('setup');renderSetup();};
+  document.getElementById('shareBtn').onclick=function(){
+    var txt='🏆 বিসিএস কুইজ গেমে আমার স্কোর: '+bn(score)+' পয়েন্ট ('+bn(correct)+'/'+bn(quiz.length)+' সঠিক)। তুমি কত পাও, খেলে দেখো!';
+    if(navigator.clipboard)navigator.clipboard.writeText(txt);
+    this.textContent='✅ কপি হয়েছে!';
+    var btn=this;setTimeout(function(){btn.textContent='📋 স্কোর কপি করে শেয়ার করুন';},2000);
+  };
+  document.getElementById('statTotal').textContent='মোট প্রশ্ন: '+bn(ALL.length)+'টি';
+  document.getElementById('statExams').textContent='পরীক্ষা: '+uniq('exam').join(', ');
+  renderSetup();
+})();
+</script>
+
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+(function(){
+  var deferred=null,bar=document.getElementById('installBar');
+  var hideUntil=0;try{hideUntil=+localStorage.getItem('bcsQuizInstallHide')||0;}catch(e){}
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();deferred=e;
+    if(Date.now()>hideUntil&&!window.matchMedia('(display-mode: standalone)').matches)bar.classList.remove('hidden');
+  });
+  document.getElementById('installBtn').onclick=function(){
+    bar.classList.add('hidden');
+    if(deferred){deferred.prompt();deferred=null;}
+  };
+  document.getElementById('installLater').onclick=function(){
+    bar.classList.add('hidden');
+    try{localStorage.setItem('bcsQuizInstallHide',String(Date.now()+7*24*3600*1000));}catch(e){}
+  };
+})();
+</script>
+</body>
+</html>
